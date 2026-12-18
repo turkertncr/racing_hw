@@ -9,7 +9,7 @@ create table users(
 
 create table items(
     id          bigint primary key generated always as identity,
-    user_id     bigint      not null references users (id) on delete cascade,
+    user_id     bigint not null references users (id) on delete cascade,
     title       text,
     description text,
     completed   bit,
