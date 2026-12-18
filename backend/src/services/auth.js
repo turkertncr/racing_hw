@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const { query } = require('../db');
 
 async function register({ email, password }) {
-    if (!email || !password) throw Object.assign(new Error('Email ve şifre zorunlu'), { status: 400 });
+    if (!email || !password) throw Object.assign(new Error('Email and password required'), { status: 400 });
 
     const hashed = await bcrypt.hash(password, 10);
     try {
@@ -14,7 +14,7 @@ async function register({ email, password }) {
         return rows[0];
     } catch (err) {
         if (err.code === '23505') {
-            throw Object.assign(new Error('Bu email zaten kayıtlı'), { status: 409 });
+            throw Object.assign(new Error('This email already in use'), { status: 409 });
         }
         throw err;
     }
