@@ -1,6 +1,3 @@
-GitHub link: https://github.com/turkertncr/racing_hw
-Canlı link: https://racing-hw-frontend.onrender.com (Not: Ücretsiz Render planı nedeniyle ilk istek uzun sürebilir.)
-
 Kurulum:
 ```sh
 1. git clone https://github.com/turkertncr/racing_hw.git racing_hw                               
