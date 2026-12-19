@@ -11,7 +11,8 @@ async function register({ email, password }) {
             'INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3) RETURNING id, email, role',
             [email.toLowerCase(), hashed, 'user']
         );
-        return rows[0];
+        const user = rows[0];
+        return { token: signToken(user), user };
     } catch (err) {
         if (err.code === '23505') {
             throw Object.assign(new Error('This email already in use'), { status: 409 });
@@ -30,12 +31,15 @@ async function login({ email, password }) {
         throw Object.assign(new Error('Invalid password or email'), { status: 401 });
     }
 
-    const token = jwt.sign(
-        { id: user.id, role: user.role },
+    return { token: signToken(user), user: { id: user.id, email: user.email, role: user.role } }
+}
+
+function signToken(user) {
+    return jwt.sign(
+        { id: user.id, email: user.email, role: user.role },
         process.env.JWT_SECRET,
         { expiresIn: '1d' }
-    )
-    return { token, user: { id: user.id, email: user.email, role: user.role } }
+    );
 }
 
 module.exports = { register, login }

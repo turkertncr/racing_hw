@@ -1,7 +1,7 @@
 
 create table users(
     id            bigint primary key generated always as identity,
-    email         text        not null check ( char_length(email) < 255 ),
+    email         text        not null check ( char_length(email) < 255 ) unique,
     password_hash text        not null,
     role          varchar check ( role in ('user', 'admin') ),
     created_at    timestamptz NOT NULL DEFAULT now()
@@ -12,7 +12,7 @@ create table items(
     user_id     bigint not null references users (id) on delete cascade,
     title       text,
     description text,
-    completed   bit,
+    completed   bool not null default false,
     created_at  timestamptz NOT NULL DEFAULT now(),
     updated_at  timestamptz
 );

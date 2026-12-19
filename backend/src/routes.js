@@ -37,7 +37,8 @@ router.delete('/items/:id', requireAuth, asyncHandler(async (req, res) => {
 }));
 
 router.get('/logs', requireAuth, requireAdmin, asyncHandler(async (req, res) => {
-    res.json(await logService.getAll());
+    const { page, limit } = req.query;
+    res.json(await logService.getAll(page, limit));
 }));
 
 module.exports = router;

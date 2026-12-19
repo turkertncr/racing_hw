@@ -2,7 +2,7 @@ const { query, withTransaction } = require('../db');
 const AppError = require('../util');
 const logService = require('./log');
 
-const COLUMNS = `id, user_id, title, description, (completed = B'1') AS completed, created_at, updated_at`;
+const COLUMNS = `id, user_id, title, description, completed, created_at, updated_at`;
 
 async function addItem(userId, { title, description }) {
     return withTransaction(async (client) => {
@@ -29,7 +29,7 @@ async function updateItem(userId, itemId, { title, description, completed }) {
             `UPDATE items
        SET title       = COALESCE($1, title),
            description = COALESCE($2, description),
-           completed   = COALESCE($3::boolean::int::bit(1), completed),
+           completed   = COALESCE($3, completed),
            updated_at  = now()
        WHERE user_id = $4 AND id = $5
        RETURNING ${COLUMNS}`,
